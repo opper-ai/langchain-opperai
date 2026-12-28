@@ -61,7 +61,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v4
         with:
-          python-version: '3.9'
+          python-version: '3.12'
 
       - name: Install Poetry
         uses: snok/install-poetry@v1
@@ -139,7 +139,7 @@ jobs:
           
           ### 🔗 Links
           - [PyPI Package](https://pypi.org/project/langchain-opperai/$VERSION/)
-          - [LangChain Documentation](https://python.langchain.com/docs/integrations/chat/opperai/)
+          - [Documentation](https://github.com/opper-ai/langchain-opperai#readme)
           - [OpperAI Documentation](https://docs.opper.ai)
           
           ### 🤖 LangChain Integration
@@ -147,7 +147,7 @@ jobs:
           
           ---
           
-          **Full Changelog**: https://github.com/opper-ai/integration-langchain/compare/v$(git describe --tags --abbrev=0 HEAD~1 2>/dev/null || echo "0.0.0")...v$VERSION
+          **Full Changelog**: https://github.com/opper-ai/langchain-opperai/compare/v$(git describe --tags --abbrev=0 HEAD~1 2>/dev/null || echo "0.0.0")...v$VERSION
           EOF
           )"
           
@@ -163,7 +163,7 @@ jobs:
           VERSION="${{ needs.check-version.outputs.version }}"
           echo "🎉 Successfully released LangChain OpperAI Integration v$VERSION"
           echo "📦 PyPI: https://pypi.org/project/langchain-opperai/$VERSION/"
-          echo "🏷️ GitHub: https://github.com/opper-ai/integration-langchain/releases/tag/v$VERSION"
+          echo "🏷️ GitHub: https://github.com/opper-ai/langchain-opperai/releases/tag/v$VERSION"
           
           # Post to PR if this was triggered by a merge
           if [ "${{ github.event_name }}" == "push" ]; then
